@@ -66,3 +66,23 @@ bool reverseFileContents(const string& inputFileName, const string& outputFileNa
         cerr << "Error: Unable to open '" << inputFileName << "' for reading." << endl;
         return false;
     }
+
+    string fileContents(
+        (istreambuf_iterator<char>(inFile)),
+        (istreambuf_iterator<char>())
+    );
+    inFile.close();
+
+    reverse(fileContents.begin(), fileContents.end());
+
+    ofstream outFile(outputFileName);
+    if (!outFile.is_open()) {
+        cerr << "Error: Unable to create or open '" << outputFileName << "' for writing." << endl;
+        return false;
+    }
+
+    outFile << fileContents;
+    outFile.close();
+
+    return true;
+}
