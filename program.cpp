@@ -30,3 +30,25 @@ int main() {
 
     return 0;
 }
+
+bool appendUserInputToFile(const string& fileName) {
+    // Open file in append mode so existing data is never overwritten
+    ofstream outFile(fileName, ios::app);
+
+    if (!outFile.is_open()) {
+        cerr << "Error: Unable to open '" << fileName << "' for appending." << endl;
+        cerr << "Please verify the file exists in the working directory." << endl;
+        return false;
+    }
+
+    string userInput;
+    cout << "\nEnter the text you would like to append to " << fileName << ":" << endl;
+    cout << "> ";
+    
+    // Use getline to safely read the entire line including spaces
+    getline(cin, userInput);
+
+    // Basic input validation to ensure non-empty input
+    if (userInput.empty()) {
+        cout << "Warning: Empty input entered. Appending a blank line." << endl;
+    }
