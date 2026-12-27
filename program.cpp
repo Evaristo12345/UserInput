@@ -52,3 +52,17 @@ bool appendUserInputToFile(const string& fileName) {
     if (userInput.empty()) {
         cout << "Warning: Empty input entered. Appending a blank line." << endl;
     }
+
+        outFile << userInput << "\n";
+    outFile.close();
+
+    return true;
+}
+
+bool reverseFileContents(const string& inputFileName, const string& outputFileName) {
+    ifstream inFile(inputFileName);
+
+    if (!inFile.is_open()) {
+        cerr << "Error: Unable to open '" << inputFileName << "' for reading." << endl;
+        return false;
+    }
